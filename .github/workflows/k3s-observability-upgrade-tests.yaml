@@ -40,10 +40,10 @@ jobs:
           sudo chown -R runner:runner $HOME/.kube
 
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
       - name: Set up Go
-        uses: actions/setup-go@v4
+        uses: actions/setup-go@7b8cf10d4e4a01d4992d18a89f4d7dc5a3e6d6f4 # v4
         with:
           go-version-file: './go.mod'
 
@@ -91,7 +91,7 @@ jobs:
           echo "ARTIFACT_NAME=test-artifacts-upgrade-${{ matrix.k3s_version }}-$(echo '${{ matrix.rancher_version }}' | tr '/' '-')" >> $GITHUB_ENV
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ${{ env.ARTIFACT_NAME }}
           path: ~/artifacts
